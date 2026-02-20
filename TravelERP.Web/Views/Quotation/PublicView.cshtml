@@ -1,0 +1,9 @@
+@model QuotationBuilderVm
+<h4>@Model.Quotation.PackageName</h4>
+<p><strong>Customer:</strong> @Model.Lead.Name | @Model.Lead.Mobile</p>
+<p><strong>Total Price:</strong> @Model.Quotation.TotalPrice</p>
+<h5>Inclusions</h5>
+<ul>@foreach (var i in Model.Inclusions){<li>@i</li>}</ul>
+<h5>Exclusions</h5>
+<ul>@foreach (var i in Model.Exclusions){<li>@i</li>}</ul>
+<a class="btn btn-outline-primary" href="/quote/@Model.Quotation.PublicToken/pdf">Download PDF</a>
