@@ -1,0 +1,10 @@
+@model QuotationBuilderVm
+<form method="post" class="row g-3">
+    <input type="hidden" asp-for="Quotation.LeadId" />
+    <div class="col-md-6"><label>Package Name</label><input asp-for="Quotation.PackageName" class="form-control" /></div>
+    <div class="col-md-3"><label>Total Price</label><input asp-for="Quotation.TotalPrice" class="form-control" /></div>
+    <div class="col-md-3"><label>Optional Services</label><input asp-for="Quotation.OptionalServices" class="form-control" /></div>
+    <div class="col-12"><label>Terms & Conditions</label><textarea asp-for="Quotation.TermsAndConditions" class="form-control"></textarea></div>
+    <div class="col-12 text-muted">Use server-side JSON binding/extensions for adding multiple flights/hotels/itinerary rows.</div>
+    <div class="col-12"><button class="btn btn-primary">Create Quotation</button></div>
+</form>

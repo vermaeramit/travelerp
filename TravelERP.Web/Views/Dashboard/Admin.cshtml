@@ -1,0 +1,11 @@
+@model DashboardVm
+<div class="row g-3">
+    <div class="col-md-2"><div class="card p-2">Total Leads<br/><strong>@Model.TotalLeads</strong></div></div>
+    <div class="col-md-2"><div class="card p-2">Leads Today<br/><strong>@Model.LeadsToday</strong></div></div>
+    <div class="col-md-2"><div class="card p-2">Converted<br/><strong>@Model.ConvertedLeads</strong></div></div>
+    <div class="col-md-3"><div class="card p-2">Revenue<br/><strong>@Model.TotalRevenue</strong></div></div>
+    <div class="col-md-3"><div class="card p-2">Pending<br/><strong>@Model.PendingPayments</strong></div></div>
+</div>
+<table class="table mt-4"><thead><tr><th>Agent</th><th>Assigned</th><th>Converted</th></tr></thead><tbody>
+@foreach(var a in Model.AgentPerformance){<tr><td>@a.AgentName</td><td>@a.Assigned</td><td>@a.Converted</td></tr>}
+</tbody></table>

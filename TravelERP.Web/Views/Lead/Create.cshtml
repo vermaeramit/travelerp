@@ -1,0 +1,19 @@
+@model LeadFormVm
+<form method="post" class="row g-3">
+    <div class="col-md-4"><label>Name</label><input asp-for="Lead.Name" class="form-control" /></div>
+    <div class="col-md-4"><label>Mobile</label><input asp-for="Lead.Mobile" class="form-control" /></div>
+    <div class="col-md-4"><label>Email</label><input asp-for="Lead.Email" class="form-control" /></div>
+    <div class="col-md-4"><label>Destination</label><input asp-for="Lead.Destination" class="form-control" /></div>
+    <div class="col-md-4"><label>Travel Date</label><input asp-for="Lead.TravelDate" type="date" class="form-control" /></div>
+    <div class="col-md-4"><label>Leaving From</label><input asp-for="Lead.LeavingFrom" class="form-control" /></div>
+    <div class="col-md-4"><label>Travel City</label><input asp-for="Lead.TravelCity" class="form-control" /></div>
+    <div class="col-md-2"><label>Adults</label><input asp-for="Lead.Adults" class="form-control" /></div>
+    <div class="col-md-2"><label>Children</label><input asp-for="Lead.Children" class="form-control" /></div>
+    <div class="col-md-2"><label>Infant</label><input asp-for="Lead.Infant" class="form-control" /></div>
+    <div class="col-md-2"><label>No Of Days</label><input asp-for="Lead.NoOfDays" class="form-control" /></div>
+    <div class="col-md-4"><label>Advisor</label><select asp-for="Lead.AdvisorAssignedUserId" class="form-select">@foreach (var a in Model.Advisors){<option value="@a.UserId">@a.FullName</option>}</select></div>
+    <div class="col-md-4"><label>Hotel Recommended</label><input asp-for="Lead.HotelRecommended" class="form-control" /></div>
+    <div class="col-md-4"><label>Status</label><select asp-for="Lead.LeadStatusId" class="form-select">@foreach (var s in Model.Statuses){<option value="@s.LeadStatusId">@s.Name</option>}</select></div>
+    <div class="col-12"><label>Remark</label><textarea asp-for="Lead.Remark" class="form-control"></textarea></div>
+    <div class="col-12"><button class="btn btn-success" type="submit">Save Lead</button></div>
+</form>

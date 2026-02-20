@@ -1,0 +1,15 @@
+@model IEnumerable<Lead>
+<div class="mb-3">
+    <a class="btn btn-primary" asp-action="Create">New Lead</a>
+</div>
+<table class="table table-striped">
+    <thead><tr><th>Name</th><th>Mobile</th><th>Destination</th><th>Travel Date</th><th>Status</th></tr></thead>
+    <tbody>
+    @foreach (var lead in Model)
+    {
+        <tr>
+            <td>@lead.Name</td><td>@lead.Mobile</td><td>@lead.Destination</td><td>@lead.TravelDate.ToShortDateString()</td><td>@lead.LeadStatusName</td>
+        </tr>
+    }
+    </tbody>
+</table>
